@@ -130,6 +130,27 @@ begin
 --      end if;
 --  end process data_shifting;
 -------------------------------- Parity --------------------------------
+parity_calculation : process (Clk, Rst, current_state, reg_data)
+variable ones_count : integer range 0 to 8;
+begin
+    if Rst = '0' then
+        reg_ctrl(1) <= '0';
+    elsif rising_edge(Clk) then
+        if current_state = data then
+            ones_count := 0;
+            for i in reg_data'range loop
+                if reg_data(i) = '1' then
+                    ones_count := ones_count + 1;
+                end if;
+            end loop;
+            if ones_count mod 2 = 0 then
+                reg_ctrl(1) <= '0';
+            else
+                reg_ctrl(1) <= '1';
+            end if;
+        end if;
+    end if;
+end process parity_calculation;
 
 
 
