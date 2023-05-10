@@ -1,0 +1,30 @@
+-- Parity calculation process
+parity_calculation : process (Clk, Rst, current_state, reg_data)
+    -- Variable to count the number of '1's in the data
+    variable ones_count : integer range 0 to 8;
+begin
+    -- When the reset signal is low, set the parity bit to '0'
+    if Rst = '0' then
+        reg_ctrl(1) <= '0';
+    -- On the rising edge of the clock
+    elsif rising_edge(Clk) then
+        -- If the current state of the UART transmitter is 'data'
+        if current_state = data then
+            -- Reset the ones_count variable to 0
+            ones_count := 0;
+            -- Loop through each bit of reg_data
+            for i in reg_data'range loop
+                -- If the bit is '1', increment the ones_count variable
+                if reg_data(i) = '1' then
+                    ones_count := ones_count + 1;
+                end if;
+            end loop;
+            -- Calculate the even parity: if the number of '1's is even, set the parity bit to '0', otherwise set it to '1'
+            if ones_count mod 2 = 0 then
+                reg_ctrl(1) <= '0';
+            else
+                reg_ctrl(1) <= '1';
+            end if;
+        end if;
+    end if;
+end process parity_calculation;
