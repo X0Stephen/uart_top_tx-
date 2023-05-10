@@ -76,9 +76,7 @@ architecture ARCH_TX of UART_TX is
     signal reg_ctrl : std_logic_vector(1 downto 0) := "00";              -- reg_ctrl(0) <= 1 for start_bit  reg_ctrl(1) <= 1 for parity bit                  
     signal reg_data : std_logic_vector(7 downto 0) := (others => '0');   -- temporary storage for the 8 bit data that needs to be transmitted over the UART
 
-    -- Data shift
-    signal data_shift : std_logic_vector(7 downto 0);
-    signal bit_position : integer range 0 to 7 := 0;
+
 
 
 ---------------------- ARCHITECTURE BEGIN ----------------------------           
@@ -112,23 +110,6 @@ begin
       end process AMBA;    
 
 
-------------------------- Data Shift Process ----------------------------
---
-    data_shifting : process (Clk, Rst)
-    begin
-        if Rst = '0' then
-            data_shift <= (others => '0');
-            bit_position <= 0;
-        elsif rising_edge(Clk) then
-            if current_state = data then
-                data_shift(bit_position) <= memo(0)(bit_position);
-                bit_position <= bit_position + 1;
-                if bit_position = 7 then
-                    bit_position <= 0;
-                end if;
-            end if;
-        end if;
-    end process data_shifting;
 -------------------------------- Parity --------------------------------
 
 
@@ -149,6 +130,7 @@ Tx_signal: process(clk)
                         if reg_ctrl(0) = '1' then        -- reg_ctrl 0 controls the start bit 
                             tx <= '0';                   -- start bit : tx <= 0
                             counter <= 0;                -- Counter set at 0
+                            reg_data <= memo(0);         -- Load from memory
                             current_state <= start;
                         else
                             tx <= '1';                  
@@ -172,7 +154,7 @@ Tx_signal: process(clk)
                             else
                                 tx <= '0';
                             end if;
-                            reg_data <= std_logic_vector(unsigned(reg_data(6 downto 0)) srl 1); -- register is shifted right by one position, discarding the LSB and preparing for the next bit transmission.
+                            reg_data <= std_logic_vector(unsigned(reg_data(6 downto 0)) srl 1) & '0'; -- register is shifted right by one position, discarding the LSB and preparing for the next bit transmission.
                             current_state <= parity;
                         else
                             counter <= counter + 1;
@@ -211,29 +193,7 @@ Tx_signal: process(clk)
         end if;
     end process Tx_signal;
 
-    ------------------------- TX Data transmission ----------------------
-    Tx_transmission : process (Clk, Reset)
-    begin 
-        if Rst = '0' then 
-           tx <= '1'; 
-        elsif rising_edge(Clk) then
-            case current_state is
-                when idle => tx <= '1';
-                when start => tx <= '0';
-                when data  => if rising.edge(Clk) then
-                                    data_shift(bit_position) <= memo(0)(bit_position);
-                                    bit_position <= bit_position + 1;
-                                    if bit_position = 7 then
-                                        bit_position <= 0;
-                                    end if;
-                                end if;
-                when parity => tx <= parity_bit;            -- UNDEFINED 
-                when stop => tx <= '1';
-                when others => 'U';
-            end case;
-        end if;
-    end process;
-
+ 
 end architecture;
 
 
