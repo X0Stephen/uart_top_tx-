@@ -1,16 +1,11 @@
 ----------------------------------------------------------------------------
--- Auteur(s)        : Barbara Rivals
 --
 -- Projet           : UART_AXI
---
--- Date de creation : 24/11/2014
 --
 -- Description      : modele de la partie emission de l'UART
 --
 ----------------------------------------------------------------------------
--- Copyright (c) 2014 par ELSYS Design Group
--- Tous les droits sont reserves. Toute reproduction totale ou partielle est
--- interdite sans le consentement ecrit du proprietaire des droits d'auteur.
+-- Copyright (c)
 ----------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------
