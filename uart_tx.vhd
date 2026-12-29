@@ -1,13 +1,7 @@
 -------------------------------------------------------------------------------
--- Copyright (c) Elsys Group
---
--- Use of this source code through a simulator and/or a compiler tool
--- is illegal if not authorized through Elsys Group License agreement.
+-- Copyright (c) 
 -------------------------------------------------------------------------------
 -- File : uart_tx.vhd
--- Author : Stephen Neopane 
--- Email : 
--- Organization: Elsys Cachan
 -- Created : 03 May 2023
 -- Last update : 03 May 2023
 -- Simulators : ModelSim SE 10.5c
@@ -19,7 +13,6 @@
 ----------------------------------------------------------------------
 -- Version : 1
 -- Date : 2023 3rd May 
--- Modifier : Stephen Neopane	
 -- Modif. : 
 -- Second Line of my modifications : 
 ---------------------------------------------------------------------
